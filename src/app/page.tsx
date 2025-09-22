@@ -1,103 +1,112 @@
-import Image from "next/image";
+'use client';
+
+import biodiversityData from '@/data/biodiversityData.json';
+import eDnaData from '@/data/eDnaResult.json';
+import oceanData from '@/data/oceanographicData.json';
+import otolithData from '@/data/otolithAnalysis.json';
+
+import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="space-y-10 max-w-7xl mx-auto px-4 py-8 animate-fade-in">
+      <header className="flex flex-col md:flex-row items-center justify-between gap-4">
+        <h1 className="text-4xl font-extrabold bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent drop-shadow-lg tracking-tight animate-fade-in">
+          CMLRE — Prototype Dashboard
+        </h1>
+        <p className="text-base font-medium text-cyan-200 bg-gradient-to-r from-cyan-900/40 to-indigo-900/40 px-4 py-2 rounded-lg shadow animate-fade-in">
+          Static data mocks • UI prototype
+        </p>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 bg-gradient-to-br from-gray-900 via-gray-800 to-indigo-900/80 rounded-2xl p-8 shadow-2xl border border-cyan-900/30 backdrop-blur-md transition-transform duration-300 hover:scale-[1.02] animate-fade-in">
+          <h2 className="text-2xl font-bold text-cyan-300 mb-4 drop-shadow">Oceanographic Trends (Temperature)</h2>
+          <div style={{ width: '100%', height: 320 }}>
+            <ResponsiveContainer>
+              <LineChart data={oceanData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="month" />
+                <YAxis />
+                <Tooltip />
+                <Legend />
+                <Line type="monotone" dataKey="temperature" stroke="#38bdf8" strokeWidth={3} dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="salinity" stroke="#818cf8" strokeWidth={3} dot={{ r: 4 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="bg-gradient-to-br from-indigo-900 via-gray-900 to-cyan-900/80 rounded-2xl p-8 shadow-2xl border border-indigo-900/30 backdrop-blur-md transition-transform duration-300 hover:scale-[1.02] animate-fade-in">
+          <h2 className="text-2xl font-bold text-indigo-300 mb-4 drop-shadow">eDNA Snapshot</h2>
+          <p className="text-base text-cyan-200">Sample: <strong>{eDnaData.sampleId}</strong></p>
+          <p className="text-base text-cyan-200">Sequences found: <strong>{eDnaData.sequencesFound}</strong></p>
+          <ul className="mt-4 space-y-2">
+            {eDnaData.speciesDetected.map((s: any) => (
+              <li key={s.scientificName} className="text-base text-indigo-100">
+                <span className="font-semibold">{s.commonName}</span> (<em>{s.scientificName}</em>) — 
+                <span className="ml-1 text-cyan-300">confidence: {Math.round(s.confidence * 100)}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-cyan-900/80 rounded-2xl p-8 shadow-2xl border border-cyan-900/30 backdrop-blur-md animate-fade-in">
+        <h2 className="text-2xl font-bold text-cyan-300 mb-4 drop-shadow">Biodiversity Table</h2>
+        <div className="overflow-x-auto">
+          <table className="min-w-full text-left divide-y divide-cyan-900/40">
+            <thead>
+              <tr>
+                <th className="px-4 py-2 text-base text-cyan-300">ID</th>
+                <th className="px-4 py-2 text-base text-cyan-300">Scientific Name</th>
+                <th className="px-4 py-2 text-base text-cyan-300">Common Name</th>
+                <th className="px-4 py-2 text-base text-cyan-300">Family</th>
+                <th className="px-4 py-2 text-base text-cyan-300">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-indigo-900/30">
+              {biodiversityData.map((b: any) => (
+                <tr key={b.id} className="hover:bg-indigo-900/20 transition">
+                  <td className="px-4 py-3 text-base text-gray-100">{b.id}</td>
+                  <td className="px-4 py-3 text-base text-cyan-200"><em>{b.scientificName}</em></td>
+                  <td className="px-4 py-3 text-base text-gray-100">{b.commonName}</td>
+                  <td className="px-4 py-3 text-base text-gray-100">{b.family}</td>
+                  <td className="px-4 py-3 text-base text-indigo-300">{b.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="bg-gradient-to-br from-gray-900 via-indigo-900 to-cyan-900/80 rounded-2xl p-8 shadow-2xl border border-indigo-900/30 backdrop-blur-md transition-transform duration-300 hover:scale-[1.02] animate-fade-in">
+          <h3 className="text-xl font-bold text-indigo-300 mb-2 drop-shadow">Otolith Analysis</h3>
+          <p className="text-base text-cyan-200">Image ID: {otolithData.imageId}</p>
+          <ul className="mt-4 text-base space-y-1 text-indigo-100">
+            <li>Area: <span className="text-cyan-300">{otolithData.analysis.area}</span></li>
+            <li>Perimeter: <span className="text-cyan-300">{otolithData.analysis.perimeter}</span></li>
+            <li>Circularity: <span className="text-cyan-300">{otolithData.analysis.circularity}</span></li>
+            <li>Aspect Ratio: <span className="text-cyan-300">{otolithData.analysis.aspectRatio}</span></li>
+            <li>Predicted Age: <span className="text-indigo-300">{otolithData.predictedAge}</span></li>
+          </ul>
+        </div>
+
+        <div className="bg-gradient-to-br from-indigo-900 via-gray-900 to-cyan-900/80 rounded-2xl p-8 shadow-2xl border border-cyan-900/30 backdrop-blur-md transition-transform duration-300 hover:scale-[1.02] animate-fade-in">
+          <h3 className="text-xl font-bold text-cyan-300 mb-2 drop-shadow">Quick Actions</h3>
+          <p className="text-base text-gray-300 mb-4">Preview AI tools and quick filters</p>
+          <div className="flex gap-4">
+            <button className="px-6 py-2 bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-bold rounded-lg shadow hover:scale-105 hover:from-cyan-400 hover:to-indigo-400 transition-all duration-200">
+              Run Otolith Model
+            </button>
+            <button className="px-6 py-2 bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-bold rounded-lg shadow hover:scale-105 hover:from-indigo-400 hover:to-cyan-400 transition-all duration-200">
+              Run eDNA Classifier
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
+

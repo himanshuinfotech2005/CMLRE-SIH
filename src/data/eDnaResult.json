@@ -1,0 +1,9 @@
+{
+  "sampleId": "EEZ_Kochi_04B",
+  "sequencesFound": 342,
+  "speciesDetected": [
+    { "scientificName": "Sardinella longiceps", "commonName": "Indian oil sardine", "confidence": 0.99 },
+    { "scientificName": "Rastrelliger kanagurta", "commonName": "Indian mackerel", "confidence": 0.98 },
+    { "scientificName": "Stolephorus indicus", "commonName": "Indian anchovy", "confidence": 0.95 }
+  ]
+}

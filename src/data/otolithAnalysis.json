@@ -1,0 +1,10 @@
+{
+  "imageId": "otolith_sample_001.jpg",
+  "analysis": {
+    "area": "12.5 mm²",
+    "perimeter": "15.2 mm",
+    "circularity": 0.67,
+    "aspectRatio": 1.85
+  },
+  "predictedAge": "4 years"
+}

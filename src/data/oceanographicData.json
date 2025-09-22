@@ -1,0 +1,9 @@
+
+[
+  { "month": "Jan", "temperature": 28.1, "salinity": 34.5, "chlorophyll": 0.21 },
+  { "month": "Feb", "temperature": 28.3, "salinity": 34.6, "chlorophyll": 0.25 },
+  { "month": "Mar", "temperature": 28.9, "salinity": 34.8, "chlorophyll": 0.30 },
+  { "month": "Apr", "temperature": 29.5, "salinity": 35.0, "chlorophyll": 0.28 },
+  { "month": "May", "temperature": 30.1, "salinity": 35.1, "chlorophyll": 0.22 },
+  { "month": "Jun", "temperature": 29.2, "salinity": 34.7, "chlorophyll": 0.35 }
+]

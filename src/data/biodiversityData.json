@@ -1,0 +1,7 @@
+
+[
+  { "id": 1, "scientificName": "Scomberomorus commerson", "commonName": "Indo-Pacific king mackerel", "family": "Scombridae", "status": "Near Threatened" },
+  { "id": 2, "scientificName": "Lutjanus johnii", "commonName": "John's snapper", "family": "Lutjanidae", "status": "Least Concern" },
+  { "id": 3, "scientificName": "Epinephelus coioides", "commonName": "Orange-spotted grouper", "family": "Serranidae", "status": "Near Threatened" },
+  { "id": 4, "scientificName": "Pampus argenteus", "commonName": "Silver pomfret", "family": "Stromateidae", "status": "Vulnerable" }
+]
